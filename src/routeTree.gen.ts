@@ -23,7 +23,6 @@ import { Route as HisabProductsRouteImport } from './routes/hisab.products'
 import { Route as HisabPartiesRouteImport } from './routes/hisab.parties'
 import { Route as HisabNewRouteImport } from './routes/hisab.new'
 import { Route as HisabMoreRouteImport } from './routes/hisab.more'
-import { Route as HisabLoginRouteImport } from './routes/hisab.login'
 import { Route as HisabListRouteImport } from './routes/hisab.list'
 import { Route as HisabHelpRouteImport } from './routes/hisab.help'
 import { Route as HisabFilesRouteImport } from './routes/hisab.files'
@@ -115,11 +114,6 @@ const HisabNewRoute = HisabNewRouteImport.update({
 const HisabMoreRoute = HisabMoreRouteImport.update({
   id: '/more',
   path: '/more',
-  getParentRoute: () => HisabRoute,
-} as any)
-const HisabLoginRoute = HisabLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => HisabRoute,
 } as any)
 const HisabListRoute = HisabListRouteImport.update({
@@ -245,7 +239,6 @@ export interface FileRoutesByFullPath {
   '/hisab/files': typeof HisabFilesRoute
   '/hisab/help': typeof HisabHelpRoute
   '/hisab/list': typeof HisabListRoute
-  '/hisab/login': typeof HisabLoginRoute
   '/hisab/more': typeof HisabMoreRoute
   '/hisab/new': typeof HisabNewRoute
   '/hisab/parties': typeof HisabPartiesRoute
@@ -283,7 +276,6 @@ export interface FileRoutesByTo {
   '/hisab/files': typeof HisabFilesRoute
   '/hisab/help': typeof HisabHelpRoute
   '/hisab/list': typeof HisabListRoute
-  '/hisab/login': typeof HisabLoginRoute
   '/hisab/more': typeof HisabMoreRoute
   '/hisab/new': typeof HisabNewRoute
   '/hisab/parties': typeof HisabPartiesRoute
@@ -323,7 +315,6 @@ export interface FileRoutesById {
   '/hisab/files': typeof HisabFilesRoute
   '/hisab/help': typeof HisabHelpRoute
   '/hisab/list': typeof HisabListRoute
-  '/hisab/login': typeof HisabLoginRoute
   '/hisab/more': typeof HisabMoreRoute
   '/hisab/new': typeof HisabNewRoute
   '/hisab/parties': typeof HisabPartiesRoute
@@ -364,7 +355,6 @@ export interface FileRouteTypes {
     | '/hisab/files'
     | '/hisab/help'
     | '/hisab/list'
-    | '/hisab/login'
     | '/hisab/more'
     | '/hisab/new'
     | '/hisab/parties'
@@ -402,7 +392,6 @@ export interface FileRouteTypes {
     | '/hisab/files'
     | '/hisab/help'
     | '/hisab/list'
-    | '/hisab/login'
     | '/hisab/more'
     | '/hisab/new'
     | '/hisab/parties'
@@ -441,7 +430,6 @@ export interface FileRouteTypes {
     | '/hisab/files'
     | '/hisab/help'
     | '/hisab/list'
-    | '/hisab/login'
     | '/hisab/more'
     | '/hisab/new'
     | '/hisab/parties'
@@ -588,13 +576,6 @@ declare module '@tanstack/react-router' {
       path: '/more'
       fullPath: '/hisab/more'
       preLoaderRoute: typeof HisabMoreRouteImport
-      parentRoute: typeof HisabRoute
-    }
-    '/hisab/login': {
-      id: '/hisab/login'
-      path: '/login'
-      fullPath: '/hisab/login'
-      preLoaderRoute: typeof HisabLoginRouteImport
       parentRoute: typeof HisabRoute
     }
     '/hisab/list': {
@@ -761,7 +742,6 @@ interface HisabRouteChildren {
   HisabFilesRoute: typeof HisabFilesRoute
   HisabHelpRoute: typeof HisabHelpRoute
   HisabListRoute: typeof HisabListRoute
-  HisabLoginRoute: typeof HisabLoginRoute
   HisabMoreRoute: typeof HisabMoreRoute
   HisabNewRoute: typeof HisabNewRoute
   HisabPartiesRoute: typeof HisabPartiesRoute
@@ -786,7 +766,6 @@ const HisabRouteChildren: HisabRouteChildren = {
   HisabFilesRoute: HisabFilesRoute,
   HisabHelpRoute: HisabHelpRoute,
   HisabListRoute: HisabListRoute,
-  HisabLoginRoute: HisabLoginRoute,
   HisabMoreRoute: HisabMoreRoute,
   HisabNewRoute: HisabNewRoute,
   HisabPartiesRoute: HisabPartiesRoute,
