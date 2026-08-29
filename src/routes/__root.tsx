@@ -4,52 +4,33 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useLocation,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-import { LanguageProvider, GlobalLangToggle } from "@/i18n/LanguageProvider";
-import { GlobalClickTracker } from "@/lib/GlobalClickTracker";
-import { GoogleAdsLoader } from "@/components/GoogleAdsLoader";
-import { GA4Tracker } from "@/components/GA4Tracker";
-import { buildLocalBusinessSchema } from "@/data/business";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Sayfa bulunamadı</h2>
+        <h1 className="text-7xl font-bold text-foreground">৪০৪</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">পাতাটি পাওয়া গেল না</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Aradığınız sayfa taşınmış veya kaldırılmış olabilir. Aşağıdaki bağlantılardan
-          devam edebilir ya da 7/24 acil hattımızı arayabilirsiniz.
+          যে পাতাটি খুঁজছেন সেটি সরানো হয়েছে বা কখনও ছিল না।
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Link
-            to="/"
+            to="/hisab"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Ana Sayfa
+            ড্যাশবোর্ড
           </Link>
           <Link
-            to="/hizmetler"
+            to="/hisab/list"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Hizmetler
-          </Link>
-          <Link
-            to="/tesisatci"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Bölgeler
-          </Link>
-          <Link
-            to="/acil-tesisatci"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Acil Tesisatçı
+            হিসাবের তালিকা
           </Link>
         </div>
       </div>
@@ -64,11 +45,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Sayfa yüklenemedi
-        </h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">পাতাটি খোলা গেল না</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Bir sorun oluştu. Sayfayı yenileyebilir veya ana sayfaya dönebilirsiniz.
+          কোথাও একটা সমস্যা হয়েছে। আবার চেষ্টা করুন বা ড্যাশবোর্ডে ফিরে যান।
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -78,13 +57,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Tekrar dene
+            আবার চেষ্টা করুন
           </button>
           <a
-            href="/"
+            href="/hisab"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Ana Sayfa
+            ড্যাশবোর্ড
           </a>
         </div>
       </div>
@@ -97,78 +76,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#06080d" },
-      { title: "Gölge Tesisat — İstanbul 7/24 Acil Tesisatçı" },
-      { name: "description", content: "Gölge Tesisat: İstanbul'da 7/24 acil tesisatçı. Su kaçağı tespiti, tıkanıklık açma, kombi ve petek servisi. Ortalama 30 dakikada kapınızda." },
-      { name: "author", content: "Gölge Tesisat" },
-      { name: "google-site-verification", content: "Is4zK_LQ4IqVqNXqu0aacaPhD2IUk83VgeKKgXDEIFs" },
-      { property: "og:site_name", content: "Gölge Tesisat" },
-      { property: "og:title", content: "Gölge Tesisat — İstanbul 7/24 Acil Tesisatçı" },
-      { property: "og:description", content: "İstanbul'da 7/24 acil tesisatçı: su kaçağı, tıkanıklık, kombi ve petek servisi. Ortalama 30 dakikada kapınızda." },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "tr_TR" },
-      { property: "og:image", content: "https://golgetesisat.com/og-image.jpg?w=1200&h=630" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:type", content: "image/png" },
-      { property: "og:image:alt", content: "Gölge Tesisat — İstanbul 7/24 acil tesisatçı" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Gölge Tesisat — İstanbul 7/24 Acil Tesisatçı" },
-      { name: "twitter:description", content: "İstanbul'da 7/24 acil tesisatçı: su kaçağı, tıkanıklık, kombi ve petek servisi." },
-      { name: "twitter:image", content: "https://golgetesisat.com/og-image.jpg?w=1200&h=628" },
+      { name: "theme-color", content: "#132a6b" },
+      { title: "হিসাব — দোকানের খাতা ও গুদাম" },
+      {
+        name: "description",
+        content: "দোকানের খাতা আর গুদাম এক জায়গায় — স্টক, লাভ, বাকি ও কিস্তির হিসাব।",
+      },
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
-      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/site.webmanifest" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(buildLocalBusinessSchema()),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Gölge Tesisat",
-          url: "https://golgetesisat.com",
-          inLanguage: "tr-TR",
-          publisher: { "@id": "https://golgetesisat.com/#organization" },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "@id": "https://golgetesisat.com/#organization",
-          name: "Gölge Tesisat",
-          url: "https://golgetesisat.com",
-          logo: "https://golgetesisat.com/og-image.jpg",
-          image: "https://golgetesisat.com/og-image.jpg",
-          telephone: "+905338960503",
-          areaServed: "İstanbul",
-          contactPoint: {
-            "@type": "ContactPoint",
-            telephone: "+905338960503",
-            contactType: "customer service",
-            availableLanguage: ["Turkish"],
-            areaServed: "TR",
-          },
-          sameAs: ["https://wa.me/905338960503"],
-        }),
-      },
-      {
-        type: "text/javascript",
-        children: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "x9le6ra71l");`,
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: "/hisab-icon.svg" },
+      { rel: "apple-touch-icon", href: "/hisab-icon.svg" },
+      { rel: "manifest", href: "/hisab.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -179,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr">
+    <html lang="bn">
       <head>
         <HeadContent />
       </head>
@@ -193,21 +113,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const location = useLocation();
-  const isAdmin = location.pathname.startsWith("/admin");
-  // These pages already render their own inline TR/EN toggle in their header,
-  // so hide the global floating one there to avoid a duplicate / overlap.
-  const hasOwnToggle = location.pathname === "/" || location.pathname.startsWith("/google-ads");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        {!isAdmin && !hasOwnToggle && <GlobalLangToggle />}
-        {!isAdmin && <GlobalClickTracker />}
-        {!isAdmin && <GoogleAdsLoader />}
-        {!isAdmin && <GA4Tracker />}
-        <Outlet />
-      </LanguageProvider>
+      <Outlet />
     </QueryClientProvider>
   );
 }
